@@ -57,33 +57,12 @@
         </widget>
        </item>
        <item>
-        <widget class="QCheckBox" name="checkExact">
+       <widget class="QCheckBox" name="checkExact">
          <property name="toolTip">
           <string>Matches text exactly as it appears in subtitles</string>
          </property>
          <property name="text">
           <string>Exact Matcher</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkDeconj">
-         <property name="toolTip">
-          <string>Matches vocabulary by deconjugating using known rules.
-Includes deconjugation information in results.</string>
-         </property>
-         <property name="text">
-          <string>Deconjugation Matcher</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="checkMecabIpadic">
-         <property name="toolTip">
-          <string>Matches vocabulary using MeCab with IPAdic</string>
-         </property>
-         <property name="text">
-          <string>MeCab IPAdic Matcher</string>
          </property>
         </widget>
        </item>

@@ -22,21 +22,14 @@
 
 #include <algorithm>
 
-#include <QApplication>
 #include <QDebug>
-#include <QMessageBox>
 #include <QReadLocker>
 #include <QSettings>
 #include <QWriteLocker>
 
-#include "dict/deconjugationquerygenerator.h"
-#include "dict/exactquerygenerator.h"
+#include "dict/englishquerygenerator.h"
 #include "util/constants.h"
 #include "util/utils.h"
-
-#ifdef MECAB_SUPPORT
-#include "dict/mecabquerygenerator.h"
-#endif // MECAB_SUPPORT
 
 /* Begin Constructor/Destructor */
 
@@ -84,65 +77,15 @@ void Dictionary::initQueryGenerators()
     QSettings settings;
     settings.beginGroup(Constants::Settings::Search::GROUP);
 
-    const bool exactMatching = settings.value(
+    const bool englishMatching = settings.value(
         Constants::Settings::Search::Matcher::EXACT,
         Constants::Settings::Search::Matcher::EXACT_DEFAULT
     ).toBool();
-    if (exactMatching)
+    settings.endGroup();
+    if (englishMatching)
     {
-        m_generators.emplace_back(std::make_unique<ExactQueryGenerator>());
+        m_generators.emplace_back(std::make_unique<EnglishQueryGenerator>());
     }
-
-    const bool deconjMatching = settings.value(
-        Constants::Settings::Search::Matcher::DECONJ,
-        Constants::Settings::Search::Matcher::DECONJ_DEFAULT
-    ).toBool();
-    if (deconjMatching)
-    {
-        m_generators.emplace_back(
-            std::make_unique<DeconjugationQueryGenerator>()
-        );
-    }
-
-#ifdef MECAB_SUPPORT
-
-    const bool mecabIpadicMatching = settings.value(
-        Constants::Settings::Search::Matcher::MECAB_IPADIC,
-        Constants::Settings::Search::Matcher::MECAB_IPADIC_DEFAULT
-    ).toBool();
-    if (mecabIpadicMatching)
-    {
-        m_generators.emplace_back(std::make_unique<MeCabQueryGenerator>());
-        if (!m_generators.back()->valid())
-        {
-            m_generators.pop_back();
-
-            qDebug() << MeCab::getTaggerError();
-            QMessageBox::critical(
-                nullptr,
-                "MeCab Error",
-                "Could not initialize MeCab.\n"
-                "Memento will still work, but search results will suffer.\n"
-#if defined(Q_OS_WIN)
-                "Make sure that ipadic is present in\n" +
-                DirectoryUtils::getDictionaryDir()
-#elif defined(APPIMAGE)
-                "Please report this bug at "
-                "https://github.com/ripose-jp/Memento/issues"
-#elif defined(APPBUNDLE)
-                "The current dictionary directory\n" +
-                DirectoryUtils::getDictionaryDir() +
-                "\nIf there are spaces in this path, please move Memento to a "
-                "directory without spaces."
-#else
-                "Make sure you have a system dictionary installed by running "
-                "'mecab -D' from the command line."
-#endif
-            );
-        }
-    }
-
-#endif // MECAB_SUPPORT
 }
 
 Dictionary::~Dictionary()

@@ -17,19 +17,25 @@ fi
 # Exit on error
 set -e
 
+# Allow overriding the MinGW prefix (useful when running outside MSYS2 shell)
 if [[ $arch == 'x86_64' ]]; then
-PREFIX=/mingw64
-LIBGCC=libgcc_s_seh-1.dll
+    PREFIX=${MINGW_PREFIX:-/mingw64}
+    LIBGCC=libgcc_s_seh-1.dll
 else
-PREFIX=/mingw32
-LIBGCC=libgcc_s_dw2-1.dll
+    PREFIX=${MINGW_PREFIX:-/mingw32}
+    LIBGCC=libgcc_s_dw2-1.dll
+fi
+
+CMAKE_BIN="$PREFIX/bin/cmake"
+if [[ ! -x "$CMAKE_BIN" && -x "${CMAKE_BIN}.exe" ]]; then
+    CMAKE_BIN="${CMAKE_BIN}.exe"
 fi
 
 # build Memento
 mkdir -p build
 cd build
-$PREFIX/bin/cmake -DCMAKE_BUILD_TYPE=Release ${CMAKE_ARGS} ..
-$PREFIX/bin/cmake --build . -- -j$(nproc)
+"$CMAKE_BIN" -DCMAKE_BUILD_TYPE=Release ${CMAKE_ARGS} ..
+"$CMAKE_BIN" --build . -- -j$(nproc)
 
 # move DLLs and exe to a new directory
 mkdir -p Memento_$arch
