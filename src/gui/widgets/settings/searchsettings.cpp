@@ -101,13 +101,6 @@ void SearchSettings::restoreSaved()
     QSettings settings;
     settings.beginGroup(Constants::Settings::Search::GROUP);
 
-    m_ui->checkExact->setChecked(
-        settings.value(
-            Constants::Settings::Search::Matcher::EXACT,
-            Constants::Settings::Search::Matcher::EXACT_DEFAULT
-        ).toBool()
-    );
-
     m_ui->spinLimitResults->setValue(
         settings.value(
             Constants::Settings::Search::LIMIT,
@@ -192,10 +185,6 @@ void SearchSettings::restoreSaved()
 
 void SearchSettings::restoreDefaults()
 {
-    m_ui->checkExact->setChecked(
-        Constants::Settings::Search::Matcher::EXACT_DEFAULT
-    );
-
     m_ui->spinLimitResults->setValue(
         Constants::Settings::Search::LIMIT_DEFAULT
     );
@@ -239,11 +228,6 @@ void SearchSettings::applySettings()
 {
     QSettings settings;
     settings.beginGroup(Constants::Settings::Search::GROUP);
-
-    settings.setValue(
-        Constants::Settings::Search::Matcher::EXACT,
-        m_ui->checkExact->isChecked()
-    );
 
     settings.setValue(
         Constants::Settings::Search::LIMIT,

@@ -74,18 +74,7 @@ void Dictionary::initQueryGenerators()
 
     m_generators.clear();
 
-    QSettings settings;
-    settings.beginGroup(Constants::Settings::Search::GROUP);
-
-    const bool englishMatching = settings.value(
-        Constants::Settings::Search::Matcher::EXACT,
-        Constants::Settings::Search::Matcher::EXACT_DEFAULT
-    ).toBool();
-    settings.endGroup();
-    if (englishMatching)
-    {
-        m_generators.emplace_back(std::make_unique<EnglishQueryGenerator>());
-    }
+    m_generators.emplace_back(std::make_unique<EnglishQueryGenerator>());
 }
 
 Dictionary::~Dictionary()
